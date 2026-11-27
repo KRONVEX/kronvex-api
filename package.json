@@ -1,0 +1,32 @@
+{
+  "name": "@kronvex/api",
+  "version": "1.0.0",
+  "description": "Official KRONVEX Unified Edge REST API v1, OpenAPI 3.1.0 Contract, Postman v2.1 Collection & api-anything Tier-1 Specification (https://api.kronvex.org).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/api.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "kronvex",
+    "rest-api",
+    "openapi",
+    "openapi-3-1",
+    "postman",
+    "cloudflare-workers",
+    "api-anything",
+    "mcp"
+  ],
+  "author": "Khalid Naami <khalidnaami3@gmail.com>",
+  "license": "Apache-2.0",
+  "homepage": "https://kronvex.org/api-docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KRONVEX/kronvex-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KRONVEX/kronvex-api/issues"
+  }
+}
