@@ -30,8 +30,10 @@ async function callApi(urlPath, { method = 'GET', body = null, headers = {} } = 
 test('OpenAPI 3.1.0, Postman v2.1 Collection & api-anything spec are valid generated contracts', () => {
   const openapi = JSON.parse(fs.readFileSync(path.join(publicDir, 'openapi.json'), 'utf-8'));
   assert.equal(openapi.openapi, '3.1.0');
-  assert.ok(Object.keys(openapi.paths).length >= 16);
+  assert.ok(Object.keys(openapi.paths).length >= 21);
   assert.ok(openapi.paths['/v1/health']);
+  assert.ok(openapi.paths['/v1/projects']);
+  assert.ok(openapi.paths['/v1/blog']);
   assert.ok(openapi.paths['/v1/batch']);
 
   const postman = JSON.parse(fs.readFileSync(path.join(publicDir, 'api/kronvex.postman_collection.json'), 'utf-8'));
@@ -76,6 +78,21 @@ test('GET /v1/apps, /v1/models/recommend, /v1/skills, /v1/research/:id/bibtex, /
   const oneApp = await callApi(`/v1/apps/${firstAppId}`);
   assert.equal(oneApp.status, 200);
   assert.equal(oneApp.json.data.id, firstAppId);
+
+  const projects = await callApi('/v1/projects');
+  assert.equal(projects.status, 200);
+  assert.equal(projects.json.data.count, 11);
+
+  const skills = await callApi('/v1/skills');
+  assert.equal(skills.status, 200);
+  assert.equal(skills.json.data.count, 12);
+
+  const blog = await callApi('/v1/blog');
+  assert.equal(blog.status, 200);
+  assert.ok(blog.json.data.count >= 3);
+  const onePost = await callApi(`/v1/blog/${blog.json.data.posts[0].slug}`);
+  assert.equal(onePost.status, 200);
+  assert.equal(onePost.json.data.slug, blog.json.data.posts[0].slug);
 
   const rec = await callApi('/v1/models/recommend?ramGb=16');
   assert.equal(rec.status, 200);

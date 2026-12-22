@@ -31,7 +31,7 @@
   <a href="spec/openapi.json"><b>OpenAPI 3.1 Spec</b></a> &nbsp;·&nbsp;
   <a href="spec/kronvex.postman_collection.json"><b>Postman Collection</b></a> &nbsp;·&nbsp;
   <a href="spec/kronvex.api-anything.json"><b>api-anything Tier-1</b></a> &nbsp;·&nbsp;
-  <a href="#complete-endpoint-reference"><b>17 Endpoints</b></a> &nbsp;·&nbsp;
+  <a href="#complete-endpoint-reference"><b>21 Endpoints</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/KRONVEX/kronvex-mcp"><b>MCP Server</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/KRONVEX/kronvex-cli"><b>CLI</b></a>
 </p>
@@ -61,7 +61,7 @@ Every `/v1/*` response returns a predictable, strongly typed envelope with built
   "ok": true,
   "class": "ok",
   "tier": 1,
-  "version": "1.0.0",
+  "version": "2.1.0",
   "ms": 4,
   "data": {
     "query": "webgpu",
@@ -126,9 +126,11 @@ print(payload["data"]["bibtex"])
 | **Core** | `GET` | `/v1/search` | `q` *(required)*, `category`, `limit`, `fields` (comma-separated projection) |
 | **Batch** | `POST` | `/v1/batch` | Execute `1..10` internal `GET /v1/*` calls atomically in one HTTP trip |
 | **Apps** | `GET` | `/v1/apps` · `/v1/apps/:id` | Signed Windows &amp; Android cross-platform application metadata |
+| **Projects** | `GET` | `/v1/projects` · `/v1/projects/:id` | 11 open-source GitHub repos, AI Academy &amp; 7 Golden Templates (direct `.ZIP`) |
+| **Blog** | `GET` | `/v1/blog` · `/v1/blog/:slug` | Daily KRONVEX Blog engineering, languages, AI &amp; science dispatches |
 | **Local AI** | `GET` | `/v1/models` · `/v1/models/:id` | Local-first WebGPU/ONNX &amp; GGUF model catalog |
 | **Local AI** | `GET` | `/v1/models/recommend` | `ramGb` *(e.g. 8, 16, 32)* — hardware-fitted local AI model recommender |
-| **Skills** | `GET` | `/v1/skills` · `/v1/skills/:id` | Curated `SKILL.md` engineering workflows for AI coding agents |
+| **Skills** | `GET` | `/v1/skills` · `/v1/skills/:id` | 12 official published KRONVEX `SKILL.md` `.zip` packages |
 | **Research** | `GET` | `/v1/research` · `/v1/research/:id` | Top 21 landmark AI &amp; computing arXiv papers |
 | **Research** | `GET` | `/v1/research/:id/bibtex` | Verified instant BibTeX citation string |
 | **Radar** | `GET` | `/v1/top21` | `board=github\|hf\|weekly`, `limit` — 6h auto-synced frontier repo/model radar |
@@ -172,7 +174,7 @@ kronvex-api/
 │   ├── worker.js                         # Unified Edge Gateway (REST /v1/* + OpenAPI + /mcp)
 │   └── wrangler.toml                     # Cloudflare Workers deployment config
 ├── spec/
-│   ├── openapi.json                      # Formal OpenAPI 3.1.0 contract (17 paths)
+│   ├── openapi.json                      # Formal OpenAPI 3.1.0 contract (21 paths)
 │   ├── kronvex.postman_collection.json   # Postman v2.1 Collection
 │   └── kronvex.api-anything.json         # api-anything Tier-1 specification
 ├── examples/                             # curl.sh, node-fetch.mjs, python-requests.py
@@ -203,7 +205,7 @@ kronvex-api/
     </tr>
     <tr>
       <td><a href="https://github.com/KRONVEX/kronvex-cli"><b><code>kronvex-cli</code></b></a></td>
-      <td>33-Capability Agent-Native Terminal, Live MCP Client, Security/SEO Auditors &amp; Arcade</td>
+      <td>35-Capability Agent-Native Terminal, Blog, 12 Skills, 11 Repos, Live MCP, Security/SEO Auditors &amp; Arcade</td>
       <td align="center"><a href="https://kronvex.org/cli"><code>kronvex.org/cli</code></a></td>
       <td align="center"><code>0</code></td>
     </tr>
