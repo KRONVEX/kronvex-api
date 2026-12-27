@@ -30,10 +30,13 @@ async function callApi(urlPath, { method = 'GET', body = null, headers = {} } = 
 test('OpenAPI 3.1.0, Postman v2.1 Collection & api-anything spec are valid generated contracts', () => {
   const openapi = JSON.parse(fs.readFileSync(path.join(publicDir, 'openapi.json'), 'utf-8'));
   assert.equal(openapi.openapi, '3.1.0');
-  assert.ok(Object.keys(openapi.paths).length >= 21);
+  assert.ok(Object.keys(openapi.paths).length >= 25);
   assert.ok(openapi.paths['/v1/health']);
   assert.ok(openapi.paths['/v1/projects']);
   assert.ok(openapi.paths['/v1/blog']);
+  assert.ok(openapi.paths['/v1/markets']);
+  assert.ok(openapi.paths['/v1/markets/fx']);
+  assert.ok(openapi.paths['/v1/markets/news']);
   assert.ok(openapi.paths['/v1/batch']);
 
   const postman = JSON.parse(fs.readFileSync(path.join(publicDir, 'api/kronvex.postman_collection.json'), 'utf-8'));
@@ -110,6 +113,23 @@ test('GET /v1/apps, /v1/models/recommend, /v1/skills, /v1/research/:id/bibtex, /
   const pb = await callApi('/v1/playbook?q=mcp');
   assert.equal(pb.status, 200);
   assert.ok(pb.json.data.glossaryCount >= 1);
+
+  const mkts = await callApi('/v1/markets?group=ai');
+  assert.equal(mkts.status, 200);
+  assert.equal(mkts.json.data.totalUniverse, 82);
+  assert.ok(mkts.json.data.count >= 5);
+
+  const nvda = await callApi('/v1/markets/NVDA?bars=15');
+  assert.equal(nvda.status, 200);
+  assert.equal(nvda.json.data.symbol, 'NVDA');
+
+  const fx = await callApi('/v1/markets/fx?amount=100&from=USD&to=MAD');
+  assert.equal(fx.status, 200);
+  assert.ok(fx.json.data.conversion.converted > 0);
+
+  const mNews = await callApi('/v1/markets/news?limit=5');
+  assert.equal(mNews.status, 200);
+  assert.ok(mNews.json.data.count >= 1);
 });
 
 test('POST /v1/batch executes multi-read calls and enforces safety bounds', async () => {
