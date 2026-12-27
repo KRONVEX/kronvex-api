@@ -230,4 +230,4 @@ kronvex-api/
 
 - **License:** [Apache-2.0](LICENSE)
 - **Security Policy:** [KRONVEX Security Policy](https://github.com/KRONVEX/.github/blob/main/SECURITY.md)
-- **Author & Maintainer:** [Khalid Naami](https://github.com/khalid-naami) · [kronvex.org](https://kronvex.org)
+- **Author & Maintainer:** [Khalid Naami](https://github.com/khalid-naami) (Founder & CEO of KRONVEX · [LinkedIn](https://www.linkedin.com/in/khalid-naami/)) · [kronvex.org](https://kronvex.org) · [KRONVEX LinkedIn](https://www.linkedin.com/company/kronvex-org/)
